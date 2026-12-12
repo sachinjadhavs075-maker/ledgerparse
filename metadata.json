@@ -1,0 +1,6 @@
+{
+  "name": "LedgerParse",
+  "description": "LedgerParse – Invoice and Receipt Data Extraction System with Google Gemini AI, Pydantic V2 schema validation, independent Decimal mathematical verification, OCR/PDF processing, and CSV export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

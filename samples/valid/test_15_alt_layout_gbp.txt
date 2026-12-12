@@ -1,0 +1,20 @@
+============================================================
+STATEMENT OF ACCOUNT & TAX INVOICE
+Vendor: Thames Valley Consulting LLP
+Address: 22 Bishopsgate, London EC2N 4BQ, UK
+============================================================
+Ref #: TVC-11804          Issue Date: 2026-11-12
+PO Ref: PO-UK-99          Payment Due: 2026-12-12
+Billing Currency: GBP
+
+[Line Detail]
+- Architecture Workshop (Day Rate) | 6 x 150.00 = 900.00 GBP
+- Security Review Sign-Off         | 1 x 300.00 = 300.00 GBP
+- Travel Reimbursement             | 2 x  50.00 = 100.00 GBP
+
+[Summary]
+Net Subtotal : 1300.00 GBP
+UK VAT (20.0%) : 260.00 GBP
+Invoice Total : 1560.00 GBP
+Deposit Paid  : 500.00 GBP
+Balance Due   : 1060.00 GBP

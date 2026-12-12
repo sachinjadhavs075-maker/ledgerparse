@@ -1,0 +1,12 @@
+APEX OFFICE SUPPLY CO.
+Purchase Invoice: AOS-44021
+Date: 2026-10-29
+Currency: USD
+
+Item                                Qty   Unit Price   Line Total
+Ergonomic Mesh Chair                  2       210.00       420.00
+Monitor Arm Dual Mount                3        75.00       225.00
+
+Subtotal: $615.00
+Sales Tax: $49.20
+Total: $664.20

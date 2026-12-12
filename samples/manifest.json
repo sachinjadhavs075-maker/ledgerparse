@@ -1,0 +1,628 @@
+{
+  "total": 15,
+  "distribution": {
+    "VALID": 6,
+    "WARNING": 4,
+    "ERROR": 5
+  },
+  "samples": [
+    {
+      "test_id": "TEST-01",
+      "name": "Normal Invoice with Correct Calculations",
+      "category": "valid",
+      "source_file": "valid/test_01_normal_valid.pdf",
+      "expected_status": "VALID",
+      "expected_extraction": {
+        "vendor_name": "Northstar Cloud Systems Inc.",
+        "vendor_address": "400 Harbor View Suite 210, Seattle, WA 98101",
+        "invoice_number": "INV-2026-1001",
+        "invoice_date": "2026-10-15",
+        "due_date": "2026-11-14",
+        "currency": "USD",
+        "purchase_order_number": "PO-8821",
+        "subtotal": "600.00",
+        "discount": null,
+        "tax": "48.00",
+        "tax_rate": "8.0",
+        "shipping": null,
+        "total": "648.00",
+        "amount_paid": null,
+        "balance_due": null,
+        "confidence_score": 0.98,
+        "line_items": [
+          {
+            "description": "Managed Kubernetes Cluster Node",
+            "quantity": "10",
+            "unit_price": "45.00",
+            "line_total": "450.00"
+          },
+          {
+            "description": "Object Storage Tier (5TB Block)",
+            "quantity": "5",
+            "unit_price": "30.00",
+            "line_total": "150.00"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-02",
+      "name": "Multi-Item Layout with Discount and Shipping",
+      "category": "valid",
+      "source_file": "valid/test_02_multi_item_discount_shipping.pdf",
+      "expected_status": "VALID",
+      "expected_extraction": {
+        "vendor_name": "Meridian Industrial Hardware Ltd.",
+        "vendor_address": "78 Foundry Industrial Way, Pittsburgh, PA 15201",
+        "invoice_number": "MIH-88412",
+        "invoice_date": "2026-11-02",
+        "due_date": "2026-12-02",
+        "currency": "USD",
+        "purchase_order_number": "PO-4410",
+        "subtotal": "1000.00",
+        "discount": "50.00",
+        "tax": "71.25",
+        "tax_rate": "7.5",
+        "shipping": "25.00",
+        "total": "1046.25",
+        "amount_paid": null,
+        "balance_due": null,
+        "confidence_score": 0.97,
+        "line_items": [
+          {
+            "description": "Torque Calibration Wrench",
+            "quantity": "4",
+            "unit_price": "120.00",
+            "line_total": "480.00"
+          },
+          {
+            "description": "Stainless Hex Bolt Pack (50ct)",
+            "quantity": "10",
+            "unit_price": "15.50",
+            "line_total": "155.00"
+          },
+          {
+            "description": "Hydraulic Pressure Gauge",
+            "quantity": "2",
+            "unit_price": "85.00",
+            "line_total": "170.00"
+          },
+          {
+            "description": "Steel Safety Enclosure",
+            "quantity": "1",
+            "unit_price": "195.00",
+            "line_total": "195.00"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-03",
+      "name": "Missing Optional Metadata (Address, Due Date, PO)",
+      "category": "warnings",
+      "source_file": "warnings/test_03_missing_optional.pdf",
+      "expected_status": "WARNING",
+      "expected_extraction": {
+        "vendor_name": "Crestline Courier Services",
+        "vendor_address": null,
+        "invoice_number": "CCS-2044",
+        "invoice_date": "2026-10-12",
+        "due_date": null,
+        "currency": "USD",
+        "purchase_order_number": null,
+        "subtotal": "300.00",
+        "discount": null,
+        "tax": "30.00",
+        "tax_rate": "10.0",
+        "shipping": null,
+        "total": "330.00",
+        "amount_paid": null,
+        "balance_due": null,
+        "confidence_score": 0.94,
+        "line_items": [
+          {
+            "description": "Same-Day Metro Courier Delivery",
+            "quantity": "6",
+            "unit_price": "25.00",
+            "line_total": "150.00"
+          },
+          {
+            "description": "Cold-Chain Packaging Kit",
+            "quantity": "3",
+            "unit_price": "50.00",
+            "line_total": "150.00"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-04",
+      "name": "Apex Office Supply - Subtotal Mismatch ($645 vs $615)",
+      "category": "errors",
+      "source_file": "errors/test_04_apex_subtotal_mismatch.txt",
+      "expected_status": "ERROR",
+      "expected_extraction": {
+        "vendor_name": "APEX OFFICE SUPPLY CO.",
+        "vendor_address": null,
+        "invoice_number": "AOS-44021",
+        "invoice_date": "2026-10-29",
+        "due_date": null,
+        "currency": "USD",
+        "purchase_order_number": null,
+        "subtotal": "615.00",
+        "discount": null,
+        "tax": "49.20",
+        "tax_rate": null,
+        "shipping": null,
+        "total": "664.20",
+        "amount_paid": null,
+        "balance_due": null,
+        "confidence_score": 0.99,
+        "line_items": [
+          {
+            "description": "Ergonomic Mesh Chair",
+            "quantity": "2",
+            "unit_price": "210.00",
+            "line_total": "420.00"
+          },
+          {
+            "description": "Monitor Arm Dual Mount",
+            "quantity": "3",
+            "unit_price": "75.00",
+            "line_total": "225.00"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-05",
+      "name": "Incorrect Grand Total ($1341 Expected vs $1391 Printed)",
+      "category": "errors",
+      "source_file": "errors/test_05_incorrect_total.pdf",
+      "expected_status": "ERROR",
+      "expected_extraction": {
+        "vendor_name": "Beacon Logistics Group",
+        "vendor_address": "1900 Freight Terminal Rd, Newark, NJ 07114",
+        "invoice_number": "BLG-90210",
+        "invoice_date": "2026-10-18",
+        "due_date": "2026-11-17",
+        "currency": "USD",
+        "purchase_order_number": "PO-7720",
+        "subtotal": "1200.00",
+        "discount": null,
+        "tax": "96.00",
+        "tax_rate": "8.0",
+        "shipping": "45.00",
+        "total": "1391.00",
+        "amount_paid": null,
+        "balance_due": null,
+        "confidence_score": 0.98,
+        "line_items": [
+          {
+            "description": "Palletized LTL Freight Tier A",
+            "quantity": "2",
+            "unit_price": "450.00",
+            "line_total": "900.00"
+          },
+          {
+            "description": "Customs Clearance Processing",
+            "quantity": "3",
+            "unit_price": "100.00",
+            "line_total": "300.00"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-06",
+      "name": "Missing Critical Vendor Information",
+      "category": "warnings",
+      "source_file": "warnings/test_06_missing_vendor.txt",
+      "expected_status": "WARNING",
+      "expected_extraction": {
+        "vendor_name": null,
+        "vendor_address": null,
+        "invoice_number": "INV-77401",
+        "invoice_date": "2026-10-20",
+        "due_date": "2026-11-19",
+        "currency": "USD",
+        "purchase_order_number": "PO-5521",
+        "subtotal": "250.00",
+        "discount": null,
+        "tax": "20.00",
+        "tax_rate": "8.0",
+        "shipping": null,
+        "total": "270.00",
+        "amount_paid": null,
+        "balance_due": null,
+        "confidence_score": 0.91,
+        "line_items": [
+          {
+            "description": "Network Rack Patch Cable 10ft",
+            "quantity": "10",
+            "unit_price": "12.50",
+            "line_total": "125.00"
+          },
+          {
+            "description": "Cat6A Keystone Jack Box",
+            "quantity": "5",
+            "unit_price": "25.00",
+            "line_total": "125.00"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-07",
+      "name": "Invalid Calendar Date (2026-02-30)",
+      "category": "errors",
+      "source_file": "errors/test_07_invalid_date.txt",
+      "expected_status": "ERROR",
+      "expected_extraction": {
+        "vendor_name": "Harbor Tech Supply LLC",
+        "vendor_address": "220 Dockside Ave, Boston, MA 02110",
+        "invoice_number": "HTS-3091",
+        "invoice_date": "2026-02-30",
+        "due_date": "2026-03-30",
+        "currency": "USD",
+        "purchase_order_number": "PO-1088",
+        "subtotal": "400.00",
+        "discount": null,
+        "tax": "32.00",
+        "tax_rate": "8.0",
+        "shipping": null,
+        "total": "432.00",
+        "amount_paid": null,
+        "balance_due": null,
+        "confidence_score": 0.96,
+        "line_items": [
+          {
+            "description": "USB-C Docking Station Pro",
+            "quantity": "2",
+            "unit_price": "150.00",
+            "line_total": "300.00"
+          },
+          {
+            "description": "Wireless Mechanical Keyboard",
+            "quantity": "1",
+            "unit_price": "100.00",
+            "line_total": "100.00"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-08",
+      "name": "Low Extraction Confidence Scan (0.58 < 0.75)",
+      "category": "warnings",
+      "source_file": "warnings/test_08_low_confidence.png",
+      "expected_status": "WARNING",
+      "expected_extraction": {
+        "vendor_name": "Valley Paper & Ink Supply",
+        "vendor_address": "95 Mill Creek Rd, Austin, TX 78701",
+        "invoice_number": "VPI-1120",
+        "invoice_date": "2026-10-08",
+        "due_date": "2026-11-07",
+        "currency": "USD",
+        "purchase_order_number": "PO-3302",
+        "subtotal": "180.00",
+        "discount": null,
+        "tax": "9.00",
+        "tax_rate": "5.0",
+        "shipping": null,
+        "total": "189.00",
+        "amount_paid": null,
+        "balance_due": null,
+        "confidence_score": 0.58,
+        "extraction_warnings": [
+          "Degraded scan contrast and streak artifacts reduced OCR confidence."
+        ],
+        "line_items": [
+          {
+            "description": "Archival Bond Paper Case",
+            "quantity": "3",
+            "unit_price": "45.00",
+            "line_total": "135.00"
+          },
+          {
+            "description": "Pigment Ink Cartridge",
+            "quantity": "1",
+            "unit_price": "45.00",
+            "line_total": "45.00"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-09",
+      "name": "Correct 8.25% Tax with Five Line Items",
+      "category": "valid",
+      "source_file": "valid/test_09_multi_item_tax.pdf",
+      "expected_status": "VALID",
+      "expected_extraction": {
+        "vendor_name": "Pacific Lab Supplies Inc.",
+        "vendor_address": "5100 Science Park Blvd, San Diego, CA 92121",
+        "invoice_number": "PLS-2026-309",
+        "invoice_date": "2026-09-22",
+        "due_date": "2026-10-22",
+        "currency": "USD",
+        "purchase_order_number": "PO-9910",
+        "subtotal": "800.00",
+        "discount": null,
+        "tax": "66.00",
+        "tax_rate": "8.25",
+        "shipping": null,
+        "total": "866.00",
+        "amount_paid": null,
+        "balance_due": null,
+        "confidence_score": 0.98,
+        "line_items": [
+          {
+            "description": "Borosilicate Beaker Set 500ml",
+            "quantity": "4",
+            "unit_price": "35.00",
+            "line_total": "140.00"
+          },
+          {
+            "description": "Digital Analytical Pipette",
+            "quantity": "2",
+            "unit_price": "110.00",
+            "line_total": "220.00"
+          },
+          {
+            "description": "Nitrile Lab Gloves (Case)",
+            "quantity": "5",
+            "unit_price": "28.00",
+            "line_total": "140.00"
+          },
+          {
+            "description": "pH Buffer Calibration Kit",
+            "quantity": "3",
+            "unit_price": "40.00",
+            "line_total": "120.00"
+          },
+          {
+            "description": "Fume Hood HEPA Pre-Filter",
+            "quantity": "2",
+            "unit_price": "90.00",
+            "line_total": "180.00"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-10",
+      "name": "Line-Item Multiplication Mismatch (3 x $60 = $180 vs $195)",
+      "category": "errors",
+      "source_file": "errors/test_10_line_item_multiplication_error.pdf",
+      "expected_status": "ERROR",
+      "expected_extraction": {
+        "vendor_name": "Summit Fabrication Corp.",
+        "vendor_address": "840 Forge Ave, Cleveland, OH 44114",
+        "invoice_number": "SFC-6102",
+        "invoice_date": "2026-10-25",
+        "due_date": "2026-11-24",
+        "currency": "USD",
+        "purchase_order_number": "PO-6109",
+        "subtotal": "695.00",
+        "discount": null,
+        "tax": "55.60",
+        "tax_rate": "8.0",
+        "shipping": null,
+        "total": "750.60",
+        "amount_paid": null,
+        "balance_due": null,
+        "confidence_score": 0.97,
+        "line_items": [
+          {
+            "description": "CNC Aluminum Bracket",
+            "quantity": "4",
+            "unit_price": "125.00",
+            "line_total": "500.00"
+          },
+          {
+            "description": "Anodized Mounting Plate",
+            "quantity": "3",
+            "unit_price": "60.00",
+            "line_total": "195.00"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-11",
+      "name": "EUR Currency Invoice with 19% VAT",
+      "category": "valid",
+      "source_file": "valid/test_11_eur_currency.pdf",
+      "expected_status": "VALID",
+      "expected_extraction": {
+        "vendor_name": "EuroTech Berlin GmbH",
+        "vendor_address": "Friedrichstrasse 118, 10117 Berlin, Germany",
+        "invoice_number": "ETB-7730",
+        "invoice_date": "2026-10-10",
+        "due_date": "2026-11-09",
+        "currency": "EUR",
+        "purchase_order_number": "PO-DE-112",
+        "subtotal": "950.00",
+        "discount": null,
+        "tax": "180.50",
+        "tax_rate": "19.0",
+        "shipping": null,
+        "total": "1130.50",
+        "amount_paid": null,
+        "balance_due": null,
+        "confidence_score": 0.98,
+        "line_items": [
+          {
+            "description": "Industrial Edge Gateway",
+            "quantity": "3",
+            "unit_price": "250.00",
+            "line_total": "750.00"
+          },
+          {
+            "description": "DIN Rail Power Supply 24V",
+            "quantity": "5",
+            "unit_price": "40.00",
+            "line_total": "200.00"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-12",
+      "name": "Scanned PNG Invoice Requiring Tesseract OCR",
+      "category": "valid",
+      "source_file": "valid/test_12_scanned_ocr.png",
+      "expected_status": "VALID",
+      "expected_extraction": {
+        "vendor_name": "Cascade Print and Design",
+        "vendor_address": "312 Burnside St, Portland, OR 97209",
+        "invoice_number": "CPD-5519",
+        "invoice_date": "2026-10-05",
+        "due_date": "2026-11-04",
+        "currency": "USD",
+        "purchase_order_number": "PO-319",
+        "subtotal": "450.00",
+        "discount": null,
+        "tax": "27.00",
+        "tax_rate": "6.0",
+        "shipping": null,
+        "total": "477.00",
+        "amount_paid": null,
+        "balance_due": null,
+        "confidence_score": 0.93,
+        "line_items": [
+          {
+            "description": "Annual Report Offset Print",
+            "quantity": "4",
+            "unit_price": "80.00",
+            "line_total": "320.00"
+          },
+          {
+            "description": "Foil Embossed Presentation",
+            "quantity": "2",
+            "unit_price": "65.00",
+            "line_total": "130.00"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-13",
+      "name": "Missing Tax Information Preventing Full Verification",
+      "category": "warnings",
+      "source_file": "warnings/test_13_missing_tax_info.pdf",
+      "expected_status": "WARNING",
+      "expected_extraction": {
+        "vendor_name": "Silverline Audit Advisory",
+        "vendor_address": "600 State St Suite 1400, Chicago, IL 60605",
+        "invoice_number": "SAA-4082",
+        "invoice_date": "2026-10-28",
+        "due_date": "2026-11-27",
+        "currency": "USD",
+        "purchase_order_number": "PO-2040",
+        "subtotal": "500.00",
+        "discount": null,
+        "tax": null,
+        "tax_rate": null,
+        "shipping": null,
+        "total": "500.00",
+        "amount_paid": null,
+        "balance_due": null,
+        "confidence_score": 0.95,
+        "line_items": [
+          {
+            "description": "Q3 Compliance Audit Review",
+            "quantity": "2",
+            "unit_price": "250.00",
+            "line_total": "500.00"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-14",
+      "name": "Combined Subtotal and Total Inconsistencies",
+      "category": "errors",
+      "source_file": "errors/test_14_subtotal_and_total_error.pdf",
+      "expected_status": "ERROR",
+      "expected_extraction": {
+        "vendor_name": "Vanguard Media Systems",
+        "vendor_address": "1450 Sunset Blvd, Los Angeles, CA 90028",
+        "invoice_number": "VMS-8810",
+        "invoice_date": "2026-11-04",
+        "due_date": "2026-12-04",
+        "currency": "USD",
+        "purchase_order_number": "PO-7104",
+        "subtotal": "700.00",
+        "discount": null,
+        "tax": "70.00",
+        "tax_rate": "10.0",
+        "shipping": null,
+        "total": "810.00",
+        "amount_paid": null,
+        "balance_due": null,
+        "confidence_score": 0.97,
+        "line_items": [
+          {
+            "description": "Broadcast Audio Mixer",
+            "quantity": "2",
+            "unit_price": "300.00",
+            "line_total": "600.00"
+          },
+          {
+            "description": "Shotgun Condenser Mic",
+            "quantity": "1",
+            "unit_price": "150.00",
+            "line_total": "150.00"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-15",
+      "name": "Alternative Statement Layout (GBP, VAT 20%, Balance Due)",
+      "category": "valid",
+      "source_file": "valid/test_15_alt_layout_gbp.txt",
+      "expected_status": "VALID",
+      "expected_extraction": {
+        "vendor_name": "Thames Valley Consulting LLP",
+        "vendor_address": "22 Bishopsgate, London EC2N 4BQ, UK",
+        "invoice_number": "TVC-11804",
+        "invoice_date": "2026-11-12",
+        "due_date": "2026-12-12",
+        "currency": "GBP",
+        "purchase_order_number": "PO-UK-99",
+        "subtotal": "1300.00",
+        "discount": null,
+        "tax": "260.00",
+        "tax_rate": "20.0",
+        "shipping": null,
+        "total": "1560.00",
+        "amount_paid": "500.00",
+        "balance_due": "1060.00",
+        "confidence_score": 0.98,
+        "line_items": [
+          {
+            "description": "Architecture Workshop (Day Rate)",
+            "quantity": "6",
+            "unit_price": "150.00",
+            "line_total": "900.00"
+          },
+          {
+            "description": "Security Review Sign-Off",
+            "quantity": "1",
+            "unit_price": "300.00",
+            "line_total": "300.00"
+          },
+          {
+            "description": "Travel Reimbursement",
+            "quantity": "2",
+            "unit_price": "50.00",
+            "line_total": "100.00"
+          }
+        ]
+      }
+    }
+  ]
+}

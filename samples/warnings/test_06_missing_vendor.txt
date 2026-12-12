@@ -1,0 +1,14 @@
+INVOICE SLIP
+Invoice Number: INV-77401
+Invoice Date: 2026-10-20
+Due Date: 2026-11-19
+PO Number: PO-5521
+Currency: USD
+
+Description                         Qty    Unit Price    Line Total
+Network Rack Patch Cable 10ft        10         12.50        125.00
+Cat6A Keystone Jack Box               5         25.00        125.00
+
+Subtotal: $250.00
+Sales Tax (8.0%): $20.00
+Total: $270.00
